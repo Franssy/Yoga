@@ -1,0 +1,48 @@
+{{> head}}
+{{> header}}
+
+<h1>Edit Session</h1>
+
+<form method="post" class="form">
+
+  <input type="hidden" name="courseId" value="{{session.courseId}}">
+
+  <div class="form-group">
+    <label for="startDateTime">Start Date & Time</label>
+    <input
+      id="startDateTime"
+      name="startDateTime"
+      type="datetime-local"
+      value="{{session.startDateTime}}"
+      required
+    >
+  </div>
+
+  <div class="form-group">
+    <label for="endDateTime">End Date & Time</label>
+    <input
+      id="endDateTime"
+      name="endDateTime"
+      type="datetime-local"
+      value="{{session.endDateTime}}"
+      required
+    >
+  </div>
+
+  <div class="form-group">
+    <label for="capacity">Capacity</label>
+    <input
+      id="capacity"
+      name="capacity"
+      type="number"
+      min="1"
+      value="{{session.capacity}}"
+      required
+    >
+  </div>
+
+  <button class="btn primary">Save Changes</button>
+</form>
+
+<p><a href="/admin/courses/{{session.courseId}}/sessions">Back to Sessions</a></p>
+{{> footer}}

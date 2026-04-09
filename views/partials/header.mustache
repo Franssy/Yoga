@@ -1,13 +1,28 @@
 <header class="site-header">
-  <div class="wrap">
-    🧘 Yoga Studio
+  <div class="wrap header-flex">
+    <span class="logo">🧘 Yoga Studio</span>
+
     <nav>
-      <a> hrefs</a>
+      <a href="/">Home</a>
+      <a href="/courses">Courses</a>
+
+      {{#user}}
+        {{#isOrganiser}}
+          <a href="/admin">Admin</a>
+        {{/isOrganiser}}
+      {{/user}}
     </nav>
+
     {{#user}}
-    <div class="user">
-      Signed in as <strong>{{ name }}</strong>
-    </div>
-    {{/user}}
+        <span class="user-label">
+          Signed in as <strong>{{user.name}}</strong>
+        </span>
+        <a class="btn small" href="/logout">Logout</a>
+      {{/user}}
+
+      {{^user}}
+        <a class="btn small" href="/login">Login</a>
+        <a class="btn small secondary" href="/register">Register</a>
+      {{/user}}
   </div>
 </header>

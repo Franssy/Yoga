@@ -1,0 +1,55 @@
+{{> head}}
+{{> header}}
+
+<h1>New Session for {{course.title}}</h1>
+
+{{#error}}
+  <div class="alert error" role="alert">
+    <p>{{error}}</p>
+  </div>
+{{/error}}
+
+<form method="post" class="form">
+
+  <fieldset>
+    <legend>Session details</legend>
+
+    <div class="form-group">
+      <label for="startDateTime">Start Date & Time</label>
+      <input
+        id="startDateTime"
+        name="startDateTime"
+        type="datetime-local"
+        required
+        value="{{startDateTime}}">
+    </div>
+
+    <div class="form-group">
+      <label for="endDateTime">End Date & Time</label>
+      <input
+        id="endDateTime"
+        name="endDateTime"
+        type="datetime-local"
+        required
+        value="{{endDateTime}}">
+    </div>
+
+    <div class="form-group">
+      <label for="capacity">Capacity</label>
+      <input
+        id="capacity"
+        name="capacity"
+        type="number"
+        min="1"
+        required
+        value="{{capacity}}">
+    </div>
+
+  </fieldset>
+
+  <button class="btn primary" type="submit">Create Session</button>
+</form>
+
+<p><a href="/admin/courses/{{course._id}}/sessions">Back to Sessions</a></p>
+
+{{> footer}}

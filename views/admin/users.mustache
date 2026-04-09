@@ -1,0 +1,43 @@
+{{> head}}
+{{> header}}
+
+<h1>User Management</h1>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#users}}
+    <tr>
+      <td>{{name}}</td>
+      <td>{{email}}</td>
+      <td>{{role}}</td>
+      <td>
+
+        {{^isSelf}}
+          {{#isNotOrganiser}}
+            <form method="post" action="/admin/users/{{_id}}/promote" style="display:inline">
+              <button class="btn small">Promote to Organiser</button>
+            </form>
+          {{/isNotOrganiser}}
+
+          <form method="post" action="/admin/users/{{_id}}/delete" style="display:inline">
+            <button class="btn small danger">Delete</button>
+          </form>
+        {{/isSelf}}
+
+      </td>
+    </tr>
+    {{/users}}
+  </tbody>
+</table>
+
+<p><a href="/admin">Back to Dashboard</a></p>
+{{> footer}}

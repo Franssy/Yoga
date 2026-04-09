@@ -2,24 +2,47 @@ import request from "supertest";
 import { app } from "../index.js";
 import { resetDb } from "./helpers.js";
 
-describe("Edge cases", () => {
+describe("Error and edge case routes", () => {
   beforeAll(async () => {
     process.env.NODE_ENV = "test";
     await resetDb();
   });
 
-  test("GET /courses/:id with bad id returns 404 JSON", async () => {
+  test("GET /courses/:id with invalid id returns 404", async () => {
     const res = await request(app).get("/courses/does-not-exist");
     expect(res.status).toBe(404);
-    expect(res.headers["content-type"]).toMatch(/json|html|text/); // depends on controller style
   });
 
-  test("POST /bookings/session with invalid sessionId returns 404 JSON", async () => {
+  test("GET unknown route returns 404", async () => {
+    const res = await request(app).get("/unknown-route");
+    expect(res.status).toBe(404);
+  });
+
+  test("POST /bookings/session with invalid sessionId returns 404", async () => {
     const res = await request(app).post("/bookings/session").send({
       userId: "invalid-user",
       sessionId: "invalid-session",
     });
-    // Your booking controller responds 404 if session not found
-    expect([404, 500]).toContain(res.status); // adjust based on controller
+    expect(res.status).toBe(404);
+  });
+
+  test("POST /bookings/session with missing fields returns 400", async () => {
+    const res = await request(app).post("/bookings/session").send({});
+    expect(res.status).toBe(400);
+  });
+
+  test("POST /courses with invalid data returns 400", async () => {
+    const res = await request(app).post("/courses").send({
+      title: "",
+    });
+    expect(res.status).toBe(400);
+  });
+
+  test("POST /sessions with invalid date returns 400", async () => {
+    const res = await request(app).post("/sessions").send({
+      courseId: "invalid",
+      startDateTime: "invalid-date",
+    });
+    expect(res.status).toBe(400);
   });
 });

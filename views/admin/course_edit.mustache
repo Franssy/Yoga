@@ -1,0 +1,49 @@
+{{> head}}
+{{> header}}
+
+<h1>Edit Course</h1>
+
+<form method="post" class="form">
+
+  <div class="form-group">
+    <label for="title">Course Title</label>
+    <input id="title" name="title" type="text" value="{{course.title}}" required>
+  </div>
+
+  <div class="form-group">
+    <label for="level">Level</label>
+    <input id="level" name="level" type="text" value="{{course.level}}" required>
+  </div>
+
+  <div class="form-group">
+    <label for="type">Type</label>
+    <input id="type" name="type" type="text" value="{{course.type}}" required>
+  </div>
+
+  <div class="form-group">
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="4">{{course.description}}</textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="startDate">Start Date</label>
+    <input id="startDate" name="startDate" type="date" value="{{course.startDate}}">
+  </div>
+
+  <div class="form-group">
+    <label for="endDate">End Date</label>
+    <input id="endDate" name="endDate" type="date" value="{{course.endDate}}">
+  </div>
+
+  <div class="form-group">
+    <label>
+      <input type="checkbox" name="allowDropIn" {{#course.allowDropIn}}checked{{/course.allowDropIn}}>
+      Allow Drop‑In Sessions
+    </label>
+  </div>
+
+  <button class="btn primary">Save Changes</button>
+</form>
+
+<p><a href="/admin/courses">Back to Courses</a></p>
+{{> footer}}

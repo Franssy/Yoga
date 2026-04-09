@@ -70,6 +70,7 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
 import mustacheExpress from "mustache-express";
+import session from "express-session";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -78,8 +79,9 @@ import courseRoutes from "./routes/courses.js";
 import sessionRoutes from "./routes/sessions.js";
 import bookingRoutes from "./routes/bookings.js";
 import viewRoutes from "./routes/views.js";
-import { attachDemoUser } from "./middlewares/demoUser.js";
+import { attachUser } from "./middlewares/auth.js";
 import { initDb } from "./models/_db.js";
+import adminRoutes from "./routes/admin.js";
 
 dotenv.config();
 
@@ -100,12 +102,25 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(cookieParser());
+app.use(session({
+  secret: process.env.SESSION_SECRET || "Super-secret-key",
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: "lax",
+    maxAge: 1000 * 60 * 60
+  }
+}));
 
 // Static
 app.use("/static", express.static(path.join(__dirname, "public")));
 
-// Demo user
-app.use(attachDemoUser);
+// user
+app.use(attachUser);
+
+// Admin
+app.use("/admin", adminRoutes);
 
 // Health
 app.get("/health", (req, res) => res.json({ ok: true }));

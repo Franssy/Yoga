@@ -1,0 +1,26 @@
+{{> head}}
+{{> header}}
+<h1>Admin Dashboard</h1>
+
+<div class="stats">
+  <div class="stat">
+    <strong>{{stats.courseCount}}</strong>
+    <span>Courses</span>
+  </div>
+
+  <div class="stat">
+    <strong>{{stats.userCount}}</strong>
+    <span>Users</span>
+  </div>
+
+  <div class="stat">
+    <strong>{{stats.bookingCount}}</strong>
+    <span>Bookings</span>
+  </div>
+</div>
+
+<nav class="admin-nav">
+  <a href="/admin/courses" class="btn">Manage Courses</a>
+  <a href="/admin/users" class="btn">Manage Users</a>
+</nav>
+{{> footer}}
