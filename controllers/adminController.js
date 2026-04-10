@@ -32,40 +32,112 @@ export const adminNewCoursePage = (req, res) => {
 };
 
 export const adminCreateCourse = async (req, res) => {
-  let { title, level, type, description, startDate, endDate, allowDropIn, price, location } = req.body;
+  let { title, level, type, description, startDate, endDate, allowDropIn, price, location, duration } = req.body;
 
-    // Trim inputs
   title = title?.trim();
   level = level?.trim();
   type = type?.trim();
   description = description?.trim();
   location = location?.trim();
+  duration = duration?.trim();
 
   if (!title || !level || !type) {
     return res.render("admin/course_new", {
       title: "New Course",
-      error: "Title, level and type are required"
+      error: "Title, level and type are required",
+      title,
+      description,
+      startDate,
+      endDate,
+      allowDropIn: !!allowDropIn,
+      price,
+      location,
+      duration,
+      isBeginner: level === "beginner",
+      isIntermediate: level === "intermediate",
+      isAdvanced: level === "advanced",
+      isWeekly: type === "WEEKLY_BLOCK",
+      isWeekend: type === "WEEKEND_WORKSHOP",
     });
   }
 
   if (price && isNaN(price)) {
     return res.render("admin/course_new", {
       title: "New Course",
-      error: "Price must be a valid number"
+      error: "Price must be a valid number",
+      title,
+      description,
+      startDate,
+      endDate,
+      allowDropIn: !!allowDropIn,
+      price,
+      location,
+      duration,
+      isBeginner: level === "beginner",
+      isIntermediate: level === "intermediate",
+      isAdvanced: level === "advanced",
+      isWeekly: type === "WEEKLY_BLOCK",
+      isWeekend: type === "WEEKEND_WORKSHOP",
     });
-  };
+  }
+
+  if (duration && isNaN(duration)) {
+    return res.render("admin/course_new", {
+      title: "New Course",
+      error: "Duration must be a number",
+      title,
+      description,
+      startDate,
+      endDate,
+      allowDropIn: !!allowDropIn,
+      price,
+      location,
+      duration,
+      isBeginner: level === "beginner",
+      isIntermediate: level === "intermediate",
+      isAdvanced: level === "advanced",
+      isWeekly: type === "WEEKLY_BLOCK",
+      isWeekend: type === "WEEKEND_WORKSHOP",
+    });
+  }
 
   if (startDate && isNaN(Date.parse(startDate))) {
     return res.render("admin/course_new", {
       title: "New Course",
-      error: "Invalid start date"
+      error: "Invalid start date",
+      title,
+      description,
+      startDate,
+      endDate,
+      allowDropIn: !!allowDropIn,
+      price,
+      location,
+      duration,
+      isBeginner: level === "beginner",
+      isIntermediate: level === "intermediate",
+      isAdvanced: level === "advanced",
+      isWeekly: type === "WEEKLY_BLOCK",
+      isWeekend: type === "WEEKEND_WORKSHOP",
     });
-  };
+  }
 
   if (endDate && isNaN(Date.parse(endDate))) {
     return res.render("admin/course_new", {
       title: "New Course",
-      error: "Invalid end date"
+      error: "Invalid end date",
+      title,
+      description,
+      startDate,
+      endDate,
+      allowDropIn: !!allowDropIn,
+      price,
+      location,
+      duration,
+      isBeginner: level === "beginner",
+      isIntermediate: level === "intermediate",
+      isAdvanced: level === "advanced",
+      isWeekly: type === "WEEKLY_BLOCK",
+      isWeekend: type === "WEEKEND_WORKSHOP",
     });
   }
 
@@ -78,7 +150,8 @@ export const adminCreateCourse = async (req, res) => {
     endDate,
     allowDropIn: !!allowDropIn,
     price: price ? parseFloat(price) : 0,
-    location
+    location,
+    duration: duration ? parseInt(duration) : 0,
   });
 
   res.redirect("/admin/courses");
@@ -86,31 +159,73 @@ export const adminCreateCourse = async (req, res) => {
 
 export const adminEditCoursePage = async (req, res) => {
   const course = await CourseModel.findById(req.params.id);
-  res.render("admin/course_edit", { title: "Edit Course", course });
+  const viewCourse = {
+    ...course,
+    isBeginner: course.level === "beginner",
+    isIntermediate: course.level === "intermediate",
+    isAdvanced: course.level === "advanced",
+    isWeekly: course.type === "WEEKLY_BLOCK",
+    isWeekend: course.type === "WEEKEND_WORKSHOP",
+  };
+  res.render("admin/course_edit", { title: "Edit Course", course: viewCourse });
 };
 
 export const adminUpdateCourse = async (req, res) => {
-  let { title, level, type, description, startDate, endDate, allowDropIn, price, location } = req.body;
+  let { title, level, type, description, startDate, endDate, allowDropIn, price, location, duration } = req.body;
 
-    title = title?.trim();
-    level = level?.trim();
-    type = type?.trim();
-    description = description?.trim();
-    location = location?.trim();
+  title = title?.trim();
+  level = level?.trim();
+  type = type?.trim();
+  description = description?.trim();
+  location = location?.trim();
+  duration = duration?.trim();
 
-    if (!title || !level || !type) {
+  const course = {
+    _id: req.params.id,
+    title,
+    level,
+    type,
+    description,
+    startDate,
+    endDate,
+    allowDropIn: !!allowDropIn,
+    price,
+    location,
+    duration,
+  };
+
+  const viewCourse = {
+    ...course,
+    isBeginner: level === "beginner",
+    isIntermediate: level === "intermediate",
+    isAdvanced: level === "advanced",
+    isWeekly: type === "WEEKLY_BLOCK",
+    isWeekend: type === "WEEKEND_WORKSHOP",
+  };
+
+  if (!title || !level || !type) {
     return res.render("admin/course_edit", {
-    title: "Edit Course",
-    error: "Title, level and type are required"
-  });
-}
+      title: "Edit Course",
+      error: "Title, level and type are required",
+      course: viewCourse,
+    });
+  }
 
-if (price && isNaN(price)) {
-  return res.render("admin/course_edit", {
-    title: "Edit Course",
-    error: "Price must be a valid number"
-  });
-}
+  if (price && isNaN(price)) {
+    return res.render("admin/course_edit", {
+      title: "Edit Course",
+      error: "Price must be a valid number",
+      course: viewCourse,
+    });
+  }
+
+  if (duration && isNaN(duration)) {
+    return res.render("admin/course_edit", {
+      title: "Edit Course",
+      error: "Duration must be a number",
+      course: viewCourse,
+    });
+  }
 
   await CourseModel.update(req.params.id, {
     title,
@@ -121,7 +236,8 @@ if (price && isNaN(price)) {
     endDate,
     allowDropIn: !!allowDropIn,
     price: price ? parseFloat(price) : 0,
-    location
+    location,
+    duration: duration ? parseInt(duration) : 0,
   });
 
   res.redirect("/admin/courses");

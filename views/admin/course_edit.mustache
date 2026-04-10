@@ -3,6 +3,12 @@
 
 <h1>Edit Course</h1>
 
+{{#error}}
+  <div class="alert error" role="alert">
+    <p>{{error}}</p>
+  </div>
+{{/error}}
+
 <form method="post" class="form">
 
   <div class="form-group">
@@ -12,12 +18,21 @@
 
   <div class="form-group">
     <label for="level">Level</label>
-    <input id="level" name="level" type="text" value="{{course.level}}" required>
+    <select id="level" name="level" required>
+      <option value="">Select level</option>
+      <option value="beginner" {{#course.isBeginner}}selected{{/course.isBeginner}}>Beginner</option>
+      <option value="intermediate" {{#course.isIntermediate}}selected{{/course.isIntermediate}}>Intermediate</option>
+      <option value="advanced" {{#course.isAdvanced}}selected{{/course.isAdvanced}}>Advanced</option>
+    </select>
   </div>
 
   <div class="form-group">
     <label for="type">Type</label>
-    <input id="type" name="type" type="text" value="{{course.type}}" required>
+    <select id="type" name="type" required>
+      <option value="">Select type</option>
+      <option value="WEEKLY_BLOCK" {{#course.isWeekly}}selected{{/course.isWeekly}}>Weekly block</option>
+      <option value="WEEKEND_WORKSHOP" {{#course.isWeekend}}selected{{/course.isWeekend}}>Weekend workshop</option>
+    </select>
   </div>
 
   <div class="form-group">
@@ -33,6 +48,21 @@
   <div class="form-group">
     <label for="endDate">End Date</label>
     <input id="endDate" name="endDate" type="date" value="{{course.endDate}}">
+  </div>
+
+  <div class="form-group">
+    <label for="location">Location</label>
+    <input id="location" name="location" type="text" value="{{course.location}}">
+  </div>
+
+  <div class="form-group">
+    <label for="price">Price (£)</label>
+    <input id="price" name="price" type="number" step="0.01" value="{{course.price}}">
+  </div>
+
+  <div class="form-group">
+    <label for="duration">Duration (days)</label>
+    <input id="duration" name="duration" type="number" value="{{course.duration}}">
   </div>
 
   <div class="form-group">

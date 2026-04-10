@@ -1,4 +1,4 @@
-import UserModel from "../models/userModel";
+import UserModel from "../models/userModel.js";
 
 const userModel = new UserModel();
 
@@ -17,6 +17,9 @@ export const attachUser = async (req, res, next) => {
             res.locals.user = null;
             return next();
         }
+
+        user.isOrganiser = user.role === "organiser";
+        user.isInstructor = user.role === "instructor";
 
         req.user = user;
         res.locals.user = user;
@@ -41,9 +44,8 @@ export const requireLogin = async (req, res, next) => {
       return res.redirect("/login");
     }
 
-    if (user) {
-        user.isOrganiser = user.role === "organiser";
-    }
+    user.isOrganiser = user.role === "organiser";
+    user.isInstructor = user.role === "instructor";
 
     res.locals.user = user;
 
@@ -68,6 +70,36 @@ export const requireOrganiser = async (req, res, next) => {
         message: "You do not have permission to access this page."
       });
     }
+
+    user.isOrganiser = true;
+    user.isInstructor = false;
+
+    req.user = user;
+    res.locals.user = user;
+
+    next();
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const requireInstructor = async (req, res, next) => {
+  try {
+    if (!req.session.userId) {
+      return res.redirect("/login");
+    }
+
+    const user = await userModel.findById(req.session.userId);
+
+    if (!user || user.role !== "instructor") {
+      return res.status(403).render("error", {
+        title: "Forbidden",
+        message: "You do not have permission to access this page."
+      });
+    }
+
+    user.isOrganiser = false;
+    user.isInstructor = true;
 
     req.user = user;
     res.locals.user = user;

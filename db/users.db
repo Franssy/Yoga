@@ -1,2 +1,7 @@
-{"name":"Fiona","email":"fiona@student.local","role":"student","_id":"cqhGQKxArmgTO1Se"}
+{"name":"FrancisJ","email":"francisj@yoga.local","password":"$2b$10$PhK8CxZk0mv.cN3QzEYZk.U/IUrCOS9YUZpG5i80N17AlC79nsqbi","role":"instructor","createdAt":{"$$date":1775811374384},"_id":"2wXD6xA6VFt8cMYQ"}
+{"name":"Ben","email":"ben@yoga.local","password":"$2b$10$O3DWNu1v76WoF2ilZVZhqeD0gA131.7OeeNCbA4JHZVaOBdzh2crm","role":"instructor","createdAt":{"$$date":1775811374385},"_id":"ATZizzUiQ6BTQuAr"}
 {"$$indexCreated":{"fieldName":"email","unique":true,"sparse":false}}
+{"name":"Elena","email":"elena@yoga.local","password":"$2b$10$/OJ09IWp/kBIXL2BqcjpVuXHyceQfQrHCWd0aZ73/NJDrVnpQKQza","role":"instructor","createdAt":{"$$date":1775811374434},"_id":"JYYqqLABEqbo5rCE"}
+{"name":"Lisa","email":"lisa@yoga.local","password":"$2b$10$Rv2zf2g8iI8174zLY3mFG.5xAT/vPkFbMWIK/OhqcFfd4lRxWzMmm","role":"instructor","createdAt":{"$$date":1775811374434},"_id":"XtgLb8vhNSYZH2Sf"}
+{"name":"Maya","email":"maya@yoga.local","password":"$2b$10$/5f/AbiAmhiZZIuQRiee9O5NqiuYXBLeuti/PIqQWAWMl9JxDzUla","role":"instructor","createdAt":{"$$date":1775811374537},"_id":"a9Af0LIOPOxDgm1n"}
+{"name":"Fiona","email":"fiona@student.local","password":"$2b$10$bG9HPJ9OaI6k4GXSYgbOmu5jruuzWVQ6fUwhIIfVMDSkzRr1w7rYG","role":"student","createdAt":{"$$date":1775811374854},"_id":"22b9TnRKYT28AbTm"}

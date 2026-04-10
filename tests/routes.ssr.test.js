@@ -64,4 +64,19 @@ describe("SSR view routes", () => {
     expect(res.status).toBe(404);
   });
 
+  test("GET /instructor is available for logged-in instructors", async () => {
+    const agent = request.agent(app);
+    const loginRes = await agent
+      .post("/login")
+      .send({ email: "instructor@test.local", password: "password123" });
+
+    expect(loginRes.status).toBe(302);
+
+    const res = await agent.get("/instructor");
+
+    expect(res.status).toBe(200);
+    expect(res.text).toMatch(/Instructor Dashboard/);
+    expect(res.text).toMatch(/Test Course/);
+  });
+
 });

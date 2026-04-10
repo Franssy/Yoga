@@ -9,24 +9,32 @@ import { SessionModel } from "../models/sessionModel.js";
 export const bookCourse = async (req, res) => {
   try {
     const { userId, courseId } = req.body;
+    if (!userId || !courseId) {
+      return res.status(400).json({ error: "Missing required fields" });
+    }
+
     const booking = await bookCourseForUser(userId, courseId);
     res.status(201).json({ booking });
   } catch (err) {
     console.error(err);
-    res.status(400).json({ error: err.message });
+    const status = err.message === "Course not found" ? 404 : 400;
+    res.status(status).json({ error: err.message });
   }
 };
 
 export const bookSession = async (req, res) => {
   try {
     const { userId, sessionId } = req.body;
+    if (!userId || !sessionId) {
+      return res.status(400).json({ error: "Missing required fields" });
+    }
+
     const booking = await bookSessionForUser(userId, sessionId);
     res.status(201).json({ booking });
   } catch (err) {
     console.error(err);
-    res
-      .status(err.code === "DROPIN_NOT_ALLOWED" ? 400 : 500)
-      .json({ error: err.message });
+    const status = err.message === "Session not found" ? 404 : 400;
+    res.status(status).json({ error: err.message });
   }
 };
 

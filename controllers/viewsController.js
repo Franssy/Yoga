@@ -7,7 +7,6 @@ import {
   bookSessionForUser,
 } from "../services/bookingService.js";
 import { BookingModel } from "../models/bookingModel.js";
-import { errorMonitor } from "nedb-promises";
 
 const userModel = new UserModel();
 
@@ -71,8 +70,9 @@ export const homePage = async (req, res, next) => {
         };
       })
     );
-    res.render("courses", {
-      title: "Courses",
+    res.render("home", {
+      title: "Home",
+      user: req.user,
       courses: cards,
       filters: {
         level: level || "",
@@ -104,10 +104,12 @@ export const courseDetailPage = async (req, res, next) => {
       capacity: s.capacity,
       booked: s.bookedCount ?? 0,
       remaining: Math.max(0, (s.capacity ?? 0) - (s.bookedCount ?? 0)),
+      isFull: (s.bookedCount ?? 0) >= (s.capacity ?? 0),
     }));
 
     res.render("course", {
       title: course.title,
+      user: req.user,
       course: {
         id: course._id,
         title: course.title,
@@ -123,6 +125,98 @@ export const courseDetailPage = async (req, res, next) => {
       },
       sessions: rows,
       sessionsCount: sessions.length,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const courseBookingPage = async (req, res, next) => {
+  try {
+    const courseId = req.params.id;
+    const course = await CourseModel.findById(courseId);
+    if (!course)
+      return res
+        .status(404)
+        .render("error", { title: "Not found", message: "Course not found" });
+
+    const sessions = await SessionModel.listByCourse(courseId);
+    const rows = sessions.map((s) => ({
+      id: s._id,
+      start: fmtDate(s.startDateTime),
+      end: fmtDate(s.endDateTime),
+      capacity: s.capacity,
+      booked: s.bookedCount ?? 0,
+      remaining: Math.max(0, (s.capacity ?? 0) - (s.bookedCount ?? 0)),
+      isFull: (s.bookedCount ?? 0) >= (s.capacity ?? 0),
+    }));
+
+    res.render("course_book", {
+      title: `Book ${course.title}`,
+      user: req.user,
+      course: {
+        id: course._id,
+        title: course.title,
+        level: course.level,
+        type: course.type,
+        allowDropIn: course.allowDropIn,
+        startDate: course.startDate ? fmtDateOnly(course.startDate) : "",
+        endDate: course.endDate ? fmtDateOnly(course.endDate) : "",
+        description: course.description,
+        location: course.location,
+        price: course.price,
+        duration: course.duration,
+      },
+      sessions: rows,
+      sessionsCount: rows.length,
+      notes: "",
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const sessionBookingPage = async (req, res, next) => {
+  try {
+    const sessionId = req.params.id;
+    const session = await SessionModel.findById(sessionId);
+    if (!session)
+      return res
+        .status(404)
+        .render("error", { title: "Not found", message: "Session not found" });
+
+    const course = await CourseModel.findById(session.courseId);
+    if (!course)
+      return res
+        .status(404)
+        .render("error", { title: "Not found", message: "Course not found" });
+
+    res.render("session_book", {
+      title: `Book session for ${course.title}`,
+      user: req.user,
+      course: {
+        id: course._id,
+        title: course.title,
+        level: course.level,
+        type: course.type,
+        allowDropIn: course.allowDropIn,
+        startDate: course.startDate ? fmtDateOnly(course.startDate) : "",
+        endDate: course.endDate ? fmtDateOnly(course.endDate) : "",
+        description: course.description,
+        location: course.location,
+        price: course.price,
+        duration: course.duration,
+      },
+      session: {
+        id: session._id,
+        start: fmtDate(session.startDateTime),
+        end: fmtDate(session.endDateTime),
+        capacity: session.capacity,
+        booked: session.bookedCount ?? 0,
+        remaining: Math.max(0, (session.capacity ?? 0) - (session.bookedCount ?? 0)),
+        isFull: (session.bookedCount ?? 0) >= (session.capacity ?? 0),
+      },
+      notes: "",
     });
   } catch (err) {
     next(err);
@@ -216,7 +310,8 @@ export const registerPage = (req, res) => {
 };
 
 export const postLogin = async (req, res) => {
-  const { email, password } = req.body;
+  const email = String(req.body.email || "").trim().toLowerCase();
+  const password = String(req.body.password || "").trim();
 
   const user = await userModel.authenticate(email, password);
   if (!user) {
@@ -231,7 +326,9 @@ export const postLogin = async (req, res) => {
 };
 
 export const postRegister = async (req, res) => {
-  const { name, email, password } = req.body;
+  const name = String(req.body.name || "").trim();
+  const email = String(req.body.email || "").trim().toLowerCase();
+  const password = String(req.body.password || "").trim();
 
   const existing = await userModel.findByEmail(email);
   if (existing) {

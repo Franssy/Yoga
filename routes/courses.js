@@ -13,6 +13,11 @@ router.get("/", async (req, res) => {
 
 // Create course
 router.post("/", async (req, res) => {
+  const { title, level, type } = req.body;
+  if (!title || !level || !type) {
+    return res.status(400).json({ error: "Missing required fields" });
+  }
+
   const course = await CourseModel.create(req.body);
   res.status(201).json({ course });
 });

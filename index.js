@@ -82,6 +82,8 @@ import viewRoutes from "./routes/views.js";
 import { attachUser } from "./middlewares/auth.js";
 import { initDb } from "./models/_db.js";
 import adminRoutes from "./routes/admin.js";
+import instructorRoutes from "./routes/instructor.js";
+import { ensureDemoInstructors } from "./seed/seed.js";
 
 dotenv.config();
 
@@ -122,14 +124,17 @@ app.use(attachUser);
 // Admin
 app.use("/admin", adminRoutes);
 
+// Instructor dashboard
+app.use("/instructor", instructorRoutes);
+
 // Health
 app.get("/health", (req, res) => res.json({ ok: true }));
 
 // JSON API routes
 // app.use('/auth', authRoutes);
-app.use("/courses", courseRoutes);
-app.use("/sessions", sessionRoutes);
-app.use("/bookings", bookingRoutes);
+app.use("/api/courses", courseRoutes);
+app.use("/api/sessions", sessionRoutes);
+app.use("/api/bookings", bookingRoutes);
 
 // SSR view routes
 app.use("/", viewRoutes);
@@ -147,6 +152,7 @@ app.use(server_error);
 // Only start the server outside tests
 if (process.env.NODE_ENV !== "test") {
   await initDb();
+  await ensureDemoInstructors();
   const PORT = process.env.PORT || 3000;
   app.listen(PORT, () =>
     console.log(`Yoga booking running on http://localhost:${PORT}`)

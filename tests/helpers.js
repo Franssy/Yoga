@@ -6,7 +6,7 @@ import {
   sessionsDb,
   bookingsDb,
 } from "../models/_db.js";
-import { UserModel } from "../models/userModel.js";
+import UserModel from "../models/userModel.js";
 import { CourseModel } from "../models/courseModel.js";
 import { SessionModel } from "../models/sessionModel.js";
 
@@ -28,14 +28,17 @@ export async function resetDb() {
 
 // Seed a minimal dataset used by multiple tests
 export async function seedMinimal() {
-  const student = await UserModel.create({
+  const userModel = new UserModel();
+  const student = await userModel.createUser({
     name: "Test Student",
     email: "student@test.local",
-    role: "student",
+    password: "password123",
+    role: "user",
   });
-  const instructor = await UserModel.create({
+  const instructor = await userModel.createUser({
     name: "Test Instructor",
     email: "instructor@test.local",
+    password: "password123",
     role: "instructor",
   });
 

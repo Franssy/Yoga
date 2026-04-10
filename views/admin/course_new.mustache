@@ -33,8 +33,8 @@
       <label for="type">Type</label>
       <select id="type" name="type" required>
         <option value="">Select type</option>
-        <option value="COURSE" {{#isCourse}}selected{{/isCourse}}>Course</option>
-        <option value="WORKSHOP" {{#isWorkshop}}selected{{/isWorkshop}}>Workshop</option>
+        <option value="WEEKLY_BLOCK" {{#isWeekly}}selected{{/isWeekly}}>Weekly block</option>
+        <option value="WEEKEND_WORKSHOP" {{#isWeekend}}selected{{/isWeekend}}>Weekend workshop</option>
       </select>
     </div>
 
@@ -60,7 +60,7 @@
       </label>
     </div>
 
-    <div class="form-group">
+      <div class="form-group">
       <label for="location">Location</label>
       <input id="location" name="location" type="text" value="{{location}}">
     </div>

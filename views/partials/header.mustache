@@ -4,9 +4,17 @@
 
     <nav>
       <a href="/">Home</a>
-      <a href="/courses">Courses</a>
+      {{#user}}
+        <a href="/courses">Courses</a>
+      {{/user}}
+      {{^user}}
+        <a href="/login">Courses</a>
+      {{/user}}
 
       {{#user}}
+        {{#isInstructor}}
+          <a href="/instructor">Instructor</a>
+        {{/isInstructor}}
         {{#isOrganiser}}
           <a href="/admin">Admin</a>
         {{/isOrganiser}}

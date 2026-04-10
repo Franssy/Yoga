@@ -1,0 +1,24 @@
+{{> head}}
+{{> header}}
+
+<h1>Instructor Dashboard</h1>
+
+{{#courseCount}}
+  <p>You are teaching {{courseCount}} course(s).</p>
+{{/courseCount}}
+
+{{#courses}}
+  <section class="course-card">
+    <h2>{{title}}</h2>
+    <p><strong>Level:</strong> {{level}} • <strong>Type:</strong> {{type}}</p>
+    <p><strong>Sessions:</strong> {{sessionsCount}} • <strong>Start:</strong> {{startDate}} • <strong>End:</strong> {{endDate}}</p>
+    <p><strong>Location:</strong> {{location}} • <strong>Price:</strong> £{{price}} • <strong>Duration:</strong> {{duration}}</p>
+    <a href="/courses/{{id}}" class="btn small">View Course</a>
+  </section>
+{{/courses}}
+
+{{^courses}}
+  <p>You are not assigned to any courses yet. Ask an organiser to assign one to you.</p>
+{{/courses}}
+
+{{> footer}}

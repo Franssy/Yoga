@@ -1,30 +1,48 @@
-import Datastore from "nedb-promises";
 import bcrypt from "bcrypt";
+import { usersDb } from "./_db.js";
 
-export default class UserModel {
+class UserModel {
   constructor() {
-    this.db = Datastore.create("users.db");
+    this.db = usersDb;
+  }
+
+  static normalizeEmail(email) {
+    return String(email || "").trim().toLowerCase();
+  }
+
+  static escapeRegExp(value) {
+    return String(value || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  static async create(data) {
+    const userModel = new UserModel();
+    const payload = {
+      ...data,
+      password: data.password || "default-password",
+    };
+    return userModel.createUser(payload);
   }
 
   // Create a new user (default role = "user")
   async createUser({ name, email, password, role = "user" }) {
     try {
-      const existing = await this.findByEmail(email);
+      const normalizedEmail = UserModel.normalizeEmail(email);
+      const existing = await this.findByEmail(normalizedEmail);
       if (existing) {
         throw new Error("Email already registered");
       }
 
-      const allowedRoles = ["user", "organiser"];
+      const allowedRoles = ["user", "student", "organiser", "instructor"];
       const safeRole = allowedRoles.includes(role) ? role : "user";
 
       const hashed = await bcrypt.hash(password, 10);
 
       const user = {
-        name,
-        email,
+        name: String(name || "").trim(),
+        email: normalizedEmail,
         password: hashed,
-        role: safeRole,               // "user" or "organiser"
-        createdAt: new Date()
+        role: safeRole,
+        createdAt: new Date(),
       };
 
       return await this.db.insert(user);
@@ -36,7 +54,9 @@ export default class UserModel {
   // Find user by email
   async findByEmail(email) {
     try {
-      return await this.db.findOne({ email });
+      const normalizedEmail = UserModel.normalizeEmail(email);
+      const regex = new RegExp(`^${UserModel.escapeRegExp(normalizedEmail)}$`, "i");
+      return await this.db.findOne({ email: regex });
     } catch (err) {
       throw err;
     }
@@ -94,3 +114,6 @@ export default class UserModel {
     }
   }
 }
+
+export default UserModel;
+export { UserModel };
